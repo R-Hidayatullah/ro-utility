@@ -1,0 +1,38 @@
+# Normalise line endings in history, check out native on Windows.
+* text=auto
+
+*.c      text diff=cpp
+*.h      text diff=cpp
+*.cpp    text diff=cpp
+*.hpp    text diff=cpp
+*.py     text diff=python
+*.md     text diff=markdown
+*.cmake  text
+*.txt    text
+*.json   text
+*.ps1    text eol=crlf
+*.bat    text eol=crlf
+*.sh     text eol=lf
+
+# Binary blobs the tools produce or consume.
+*.grf    binary
+*.gpf    binary
+*.exe    binary
+*.dll    binary
+*.i64    binary
+*.idb    binary
+*.spr    binary
+*.act    binary
+*.rsm    binary
+*.rsm2   binary
+*.gnd    binary
+*.rsw    binary
+*.gat    binary
+*.gr2    binary
+*.str    binary
+*.pal    binary
+*.bmp    binary
+*.png    binary
+*.tga    binary
+*.wav    binary
+*.mp3    binary

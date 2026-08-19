@@ -1,0 +1,78 @@
+#include <windows.h>
+#include "resource.h"
+
+// Common Controls v6 + per-monitor DPI awareness.
+1 RT_MANIFEST "app.manifest"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open GRF...\tCtrl+O",         IDM_FILE_OPEN
+        MENUITEM "&Close",                       IDM_FILE_CLOSE
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tAlt+F4",                IDM_FILE_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "Select &All\tCtrl+A",          IDM_EDIT_SELECTALL
+        MENUITEM "&Copy Path\tCtrl+C",           IDM_EDIT_COPYNAME
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F",             IDM_EDIT_FOCUSFIND
+    END
+    POPUP "E&xtract"
+    BEGIN
+        MENUITEM "Extract &Selected...\tCtrl+E", IDM_EXTRACT_SEL
+        MENUITEM "Extract Current &Folder...",   IDM_EXTRACT_DIR
+        MENUITEM "Extract &Everything...",       IDM_EXTRACT_ALL
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Preview Pane\tCtrl+P",        IDM_VIEW_PREVIEW
+        MENUITEM "Include &Subfolders\tCtrl+R",  IDM_VIEW_RECURSIVE
+        MENUITEM SEPARATOR
+        MENUITEM "Play Sprite &Sounds",          IDM_VIEW_SPRSOUND
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About Bifrost",             IDM_HELP_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "O",        IDM_FILE_OPEN,      VIRTKEY, CONTROL
+    "F",        IDM_EDIT_FOCUSFIND, VIRTKEY, CONTROL
+    "A",        IDM_EDIT_SELECTALL, VIRTKEY, CONTROL
+    "C",        IDM_EDIT_COPYNAME,  VIRTKEY, CONTROL
+    "E",        IDM_EXTRACT_SEL,    VIRTKEY, CONTROL
+    "P",        IDM_VIEW_PREVIEW,   VIRTKEY, CONTROL
+    "R",        IDM_VIEW_RECURSIVE, VIRTKEY, CONTROL
+END
+
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION     1,0,0,0
+    PRODUCTVERSION  1,0,0,0
+    FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+    FILEFLAGS       0
+    FILEOS          VOS_NT_WINDOWS32
+    FILETYPE        VFT_APP
+    FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Bifrost - Ragnarok Online archive browser"
+            VALUE "FileVersion",     "1.0.0.0"
+            VALUE "InternalName",    "Bifrost"
+            VALUE "OriginalFilename","Bifrost.exe"
+            VALUE "ProductName",     "Bifrost"
+            VALUE "ProductVersion",  "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
